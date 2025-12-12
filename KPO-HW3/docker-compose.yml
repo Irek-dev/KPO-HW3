@@ -1,0 +1,29 @@
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - file_storing
+      - file_analysis
+    environment:
+      - FILE_STORING_URL=http://file_storing:8001
+      - FILE_ANALYSIS_URL=http://file_analysis:8002
+
+  file_storing:
+    build: ./file_storing
+    ports:
+      - "8001:8001"
+    volumes:
+      - file_storage:/app/storage
+
+  file_analysis:
+    build: ./file_analysis
+    ports:
+      - "8002:8002"
+    volumes:
+      - file_storage:/app/storage
+
+volumes:
+  file_storage:
+    driver: local
